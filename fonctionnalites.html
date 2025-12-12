@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud2Connect — Fonctionnalités Clés et Avantages</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+    /* =========================================================
+       STYLE CRÉATIF ET MODERNE (Repris de index.html)
+       ========================================================= */
+
+    /* --- 🎨 VARIABLES COULEUR & FOND --- */
+    :root {
+        --primary-color: #0d6efd; 
+        --secondary-color: #6610f2; 
+        --accent-color: #f28b1f; 
+        --text-dark: #222;
+        --bg-light: #f7f9fc;
+        --card-bg-glass: rgba(255, 255, 255, 0.75);
+        --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+        --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.15);
+        --neon-blue-shadow: 0 0 15px rgba(13, 110, 253, 0.6);
+        --neon-orange-shadow: 0 0 20px rgba(242, 139, 31, 0.7);
+    }
+
+    /* Ajout d'une utilitaire pour un espacement plus grand */
+    .py-7 { padding-top: 6rem !important; padding-bottom: 6rem !important; } /* ~96px */
+
+    /* ----------- 🌟 BASE TYPOGRAPHIE ET FOND ----------- */
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--bg-light);
+        color: var(--text-dark);
+        line-height: 1.6;
+    }
+    .text-gradient {
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text; 
+    }
+    /* NOUVEAU: Dégradé Orange/Jaune pour accentuer les métriques */
+    .text-gradient-accent {
+        background: linear-gradient(90deg, var(--accent-color), #ffc107);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text; 
+    }
+
+    /* --- 💡 TITRES ET EFFETS HALO --- */
+    .title-glow {
+        position: relative;
+        font-weight: 900;
+        color: var(--text-dark);
+        text-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
+        letter-spacing: -0.5px;
+    }
+    .title-glow::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -15px;
+        transform: translateX(-50%);
+        width: 90px;
+        height: 5px;
+        border-radius: 5px;
+        background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+        animation: glowLine 3s infinite ease-in-out;
+    }
+    @keyframes glowLine {
+        0% { width: 40px; opacity: 0.6; }
+        50% { width: 90px; opacity: 1; }
+        100% { width: 40px; opacity: 0.6; }
+    }
+
+    /* ----------- ⚡ ELEMENTS INTERACTIFS (BOUTONS, NAV) ----------- */
+    .btn-neon {
+        background: var(--primary-color);
+        color: #fff;
+        border-radius: 12px;
+        padding: 12px 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        box-shadow: var(--neon-blue-shadow); 
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border: none;
+    }
+    .btn-neon:hover {
+        background: var(--accent-color);
+        box-shadow: var(--neon-orange-shadow), 0 0 40px rgba(242, 139, 31, 0.4);
+        transform: translateY(-5px);
+    }
+    /* Bouton Outline Primaire amélioré pour le CTA */
+    .btn-outline-dark-creative {
+        border-color: rgba(34, 34, 34, 0.3);
+        color: var(--text-dark);
+        transition: all 0.3s;
+    }
+    .btn-outline-dark-creative:hover {
+        border-color: var(--primary-color);
+        background: var(--primary-color);
+        color: white;
+        box-shadow: 0 5px 20px rgba(13, 110, 253, 0.3);
+    }
+
+    /* NAVBAR CREATIVE AMELIORE */
+    .navbar-futuristic {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease-in-out;
+    }
+    .navbar-futuristic.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px); 
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+        border-bottom: none;
+    }
+    .nav-creative {
+        position: relative;
+        font-weight: 600;
+        padding: 10px 0;
+        margin: 0 12px;
+        overflow: hidden;
+        transition: color 0.3s;
+    }
+    .nav-creative::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 2px;
+    }
+    .nav-creative:hover::after {
+        width: 100%;
+    }
+    .nav-creative:hover {
+        color: var(--primary-color) !important;
+    }
+    /* État ACTIF du lien */
+    .nav-creative.active {
+        color: var(--primary-color) !important;
+        font-weight: 700;
+    }
+    .nav-creative.active::after {
+        width: 100%;
+        height: 4px; 
+    }
+    .brand-hover:hover {
+        transform: scale(1.03);
+        transition: .3s;
+    }
+    .badge-pulse {
+        display: inline-block;
+        background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+        color: white;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        animation: pulse 2s infinite ease-out;
+        letter-spacing: 0.3px;
+        box-shadow: 0 0 8px rgba(242, 139, 31, 0.5);
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 20px rgba(13, 110, 253, 0.6); }
+    }
+
+    /* ----------- 🧱 COMPOSANTS MODERNES (CARDS) ----------- */
+    .glass-card {
+        background: var(--card-bg-glass);
+        backdrop-filter: blur(20px);
+        border-radius: 25px !important; 
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: var(--shadow-subtle);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .glass-card:hover {
+        transform: translateY(-5px); 
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    }
+    .card-3d {
+        background: white;
+        border-radius: 20px;
+        position: relative;
+        box-shadow: var(--shadow-subtle);
+        transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
+        overflow: hidden;
+        will-change: transform;
+    }
+    /* NOUVEAU: Ajout d'un effet de survol plus prononcé pour la créativité */
+    .card-3d:hover {
+        transform: translateY(-15px) rotateX(1deg) scale(1.02); /* Petit effet d'inclinaison/échelle */
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* Ombre plus intense */
+    }
+    .glass-section {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(18px);
+        border-radius: 25px; 
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+    
+    /* HERO & HEADER spécifiques à la page Fonctionnalités */
+    .page-header {
+        background: radial-gradient(circle at 80% 90%, #eef4ff, #ffffff);
+        position: relative;
+        overflow: hidden; 
+        padding-top: 150px;
+        padding-bottom: 100px;
+        margin-bottom: 50px;
+        z-index: 1; 
+    }
+    /* Effet de fond animé pour le header */
+    .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.15;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230d6efd' d='M0 50c0 27.614 22.386 50 50 50s50-22.386 50-50S77.614 0 50 0z' opacity='0.5' /%3E%3Cpath fill='%236610f2' d='M20 70c0 16.568 13.432 30 30 30s30-13.432 30-30-13.432-30-30-30z' opacity='0.3' /%3E%3Cpath fill='%23f28b1f' d='M70 20c0 16.568 13.432 30 30 30s30-13.432 30-30-13.432-30-30-30z' opacity='0.2' /%3E%3C/svg%3E");
+        background-size: 150px;
+        animation: bgMove 40s linear infinite;
+        z-index: -1;
+    }
+    @keyframes bgMove {
+        from { background-position: 0 0; }
+        to { background-position: 150px 150px; }
+    }
+    
+    .icon-feature {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+        /* Utilisation d'un léger dégradé pour la profondeur */
+        background: linear-gradient(145deg, var(--bg-light), #fff);
+        padding: 15px;
+        border-radius: 15px;
+        box-shadow: var(--shadow-subtle);
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .feature-item:hover .icon-feature {
+        /* Effet de néon Orange plus marqué au survol */
+        box-shadow: 0 0 25px rgba(242, 139, 31, 0.5), 0 0 10px rgba(13, 110, 253, 0.1); 
+        color: var(--accent-color);
+        transform: translateY(-8px) scale(1.05);
+    }
+    
+    /* ANIMATION GENERALES */
+    .fade-in { animation: fadeIn .8s ease forwards; opacity: 0; }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-1 { animation-delay: 0.2s; }
+    .fade-in-2 { animation-delay: 0.4s; }
+    .fade-in-3 { animation-delay: 0.6s; }
+
+    /* FOOTER */
+    .footer-mt { margin-top: 100px; }
+    
+    /* NOUVEAU STYLE POUR L'IMAGE DE SÉCURITÉ (AMÉLIORÉ) */
+    .security-image-container {
+        position: relative;
+        /* Changement de fond pour un look plus techno/contraste */
+        background: linear-gradient(145deg, #1b2836, #3c5067);
+        padding: 2px; /* Laisse de l'espace pour le pseudo-élément */
+        border-radius: 25px;
+        box-shadow: 0 0 50px rgba(13, 110, 253, 0.4);
+        transition: all 0.5s;
+        overflow: hidden; /* Important pour masquer l'effet de bordure animée */
+    }
+    .security-image-container img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 23px; /* Légèrement plus petit pour que le conteneur soit visible */
+        object-fit: cover;
+        position: relative;
+        z-index: 10;
+    }
+    .security-image-container:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 70px rgba(242, 139, 31, 0.6);
+    }
+    /* Effet de bordure animé au survol (Scanner) */
+    .security-image-container::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(45deg, rgba(255,255,255,0) 50%, var(--primary-color) 70%, var(--accent-color) 100%);
+        z-index: 5;
+        transition: transform 0.8s ease-in-out;
+        transform: translateX(-100%) rotate(5deg);
+    }
+    .security-image-container:hover::before {
+        transform: translateX(100%) rotate(5deg);
+    }
+
+    /* NOUVEAU STYLE POUR L'IMAGE DE PERFORMANCE (AMÉLIORÉ) */
+    .performance-image-container {
+        position: relative;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: var(--shadow-hover);
+        transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        perspective: 1000px; /* Ajouté pour les transformations 3D */
+    }
+    .performance-image-container img {
+        transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        /* Utilisation d'un ratio standard pour le web (16:9) */
+        aspect-ratio: 16/9; 
+        width: 100%; /* S'assurer qu'il prend toute la largeur */
+        object-fit: cover;
+        display: block;
+    }
+    .performance-image-container:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+    .performance-image-container:hover img {
+        transform: scale(1.05) rotateX(2deg) rotateY(-2deg); /* Ajout d'une légère rotation 3D */
+    }
+
+    /* Styles pour le Simulateur de Coût (À copier sur la page Tarifs) */
+    .config-slider {
+        padding: 20px;
+        border-radius: 15px;
+        background: var(--card-bg-glass); /* Utilise le style Glass Card */
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .result-display {
+        padding: 30px;
+        background: linear-gradient(135deg, rgba(242, 139, 31, 0.1), rgba(13, 110, 253, 0.1)); /* Mélange Orange/Bleu */
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(242, 139, 31, 0.2);
+        border: 1px solid var(--accent-color); /* Bordure orange */
+    }
+    .result-price {
+        font-size: 4rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+    .slider-label {
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+    .form-range {
+        --bs-range-progress-width: var(--bs-range-progress-width, 0);
+        --bs-range-track-bg: #dee2e6;
+        --bs-range-progress-bg: var(--accent-color); /* Barre de progression en orange */
+        background-color: var(--bs-range-track-bg);
+        background-image: linear-gradient(to right, var(--bs-range-progress-bg) var(--bs-range-progress-width), transparent var(--bs-range-progress-width));
+    }
+</style>
+
+    <meta name="description" content="Explorez les fonctionnalités clés, la sécurité multicouche et la performance inégalée de la plateforme Cloud2Connect.">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-futuristic py-3 sticky-top" id="mainNav">
+    <div class="container">
+        
+        <a class="navbar-brand d-flex align-items-center brand-hover" href="index.html">
+            <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="45" class="me-2 rounded-circle">
+            <strong class="text-gradient">Cloud2Connect</strong>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                
+                <li><a class="nav-link nav-creative" href="index.html">Accueil</a></li>
+                <li><a class="nav-link nav-creative active" href="fonctionnalites.html">Fonctionnalités</a></li>
+                <li><a class="nav-link nav-creative" href="apropos.html">À propos</a></li>
+                <li><a class="nav-link nav-creative" href="services.html">Services</a></li>
+                <li><a class="nav-link nav-creative" href="tarifs.html">Tarifs</a></li>
+
+                <li><a class="btn btn-outline-primary rounded-pill px-4 fw-bold" href="contact.html">Contact</a></li>
+                <li><a class="btn btn-neon rounded-pill px-4 fw-bold shadow-lg" href="sign.html">Essayer Gratuitement</a></li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<section class="page-header">
+    <div class="container text-center fade-in">
+        <h1 class="display-3 fw-bold title-glow">
+            Fonctionnalités Clés du Cloud
+        </h1>
+        <p class="lead text-muted mt-4 mx-auto" style="max-width: 700px;">
+            Découvrez pourquoi notre plateforme Cloud est la plus rapide, la plus sûre et la plus flexible du marché.
+        </p>
+    </div>
+</section>
+<section id="stats" class="pb-7 pt-2">
+    <div class="container">
+        <div class="row text-center g-4">
+            
+            <div class="col-md-3 fade-in">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-check-circle-fill fs-1 mb-3 text-primary"></i>
+                    <h2 class="display-4 fw-bold text-gradient-accent">99.99%</h2>
+                    <p class="mb-0 fw-medium text-dark">Disponibilité Garantie</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 fade-in fade-in-1">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-speedometer2 fs-1 mb-3 text-primary"></i>
+                    <h2 class="display-4 fw-bold text-gradient-accent"> < 5ms</h2>
+                    <p class="mb-0 fw-medium text-dark">Latence Minimale CDN</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 fade-in fade-in-2">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-people-fill fs-1 mb-3 text-primary"></i>
+                    <h2 class="display-4 fw-bold text-gradient-accent">15 000+</h2>
+                    <p class="mb-0 fw-medium text-dark">Clients Satisfaits</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 fade-in fade-in-3">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-shield-fill-check fs-1 mb-3 text-primary"></i>
+                    <h2 class="display-4 fw-bold text-gradient-accent">0</h2>
+                    <p class="mb-0 fw-medium text-dark">Incidents de Sécurité Majeurs</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section id="security" class="py-7">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 fade-in fade-in-1">
+                <h2 class="fw-bold display-5 mb-4 text-gradient">Sécurité Inégalée</h2>
+                <p class="lead text-muted">
+                    Protégez vos données avec un ensemble de fonctionnalités de sécurité de pointe. Conformité totale et résilience intégrée à chaque niveau d'infrastructure.
+                </p>
+                <ul class="list-unstyled mt-4 fs-5">
+                    <li class="mb-3"><i class="bi bi-fingerprint text-primary me-3 fs-4"></i> **Chiffrement de Bout en Bout** (AES-256).</li>
+                    <li class="mb-3"><i class="bi bi-broadcast-pin text-primary me-3 fs-4"></i> **Pare-feu géré** (DDoS Protection Niveau 7).</li>
+                    <li class="mb-3"><i class="bi bi-journal-check text-primary me-3 fs-4"></i> **Conformité RGPD et ISO 27001**.</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center fade-in fade-in-2">
+                <div class="security-image-container">
+                    <img src="images/security.jpg" alt="Illustration Sécurité Cloud Optimisée" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="my-5 border-primary border-opacity-25 mx-auto" style="max-width: 80%;">
+
+<section id="performance" class="py-7 bg-light">
+    <div class="container">
+        <div class="row align-items-center flex-row-reverse g-5">
+            <div class="col-lg-6 fade-in fade-in-1">
+                <h2 class="fw-bold display-5 mb-4 text-gradient">Vitesse et Performance Extrêmes</h2>
+                <p class="lead text-muted">
+                    Notre infrastructure est bâtie sur les technologies les plus rapides : disques NVMe, réseau 40Gbps et CDN mondial intégré.
+                </p>
+                <div class="row mt-5">
+                    <div class="col-md-6 feature-item">
+                        <i class="bi bi-lightning-charge icon-feature"></i>
+                        <h5 class="fw-bold">Disques NVMe</h5>
+                        <p class="small text-muted">Stockage jusqu'à 6x plus rapide que le SSD standard.</p>
+                    </div>
+                    <div class="col-md-6 feature-item">
+                        <i class="bi bi-bezier2 icon-feature"></i>
+                        <h5 class="fw-bold">CDN Global</h5>
+                        <p class="small text-muted">Latence minimale garantie pour vos utilisateurs dans le monde entier.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center fade-in fade-in-2">
+                <div class="performance-image-container">
+                    <img src="images/performance.jpg" alt="Illustration Vitesse et Performance Optimisée" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="ecosystem" class="py-7">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 order-lg-2 fade-in fade-in-1">
+                <h2 class="fw-bold display-5 mb-4 text-gradient">Écosystème et Intégration Simplifiée</h2>
+                <p class="lead text-muted">
+                    Cloud2Connect s'intègre nativement à votre chaîne d'outils existante. Déployez en quelques secondes via Terraform, Kubernetes, ou vos pipelines CI/CD préférées.
+                </p>
+                <div class="row mt-5">
+                    <div class="col-md-6 feature-item">
+                        <i class="bi bi-gear-wide-connected icon-feature"></i>
+                        <h5 class="fw-bold">Prêt pour le Multi-Cloud</h5>
+                        <p class="small text-muted">Compatibilité totale avec les standards de l'industrie (Docker, K8s).</p>
+                    </div>
+                    <div class="col-md-6 feature-item">
+                        <i class="bi bi-git icon-feature"></i>
+                        <h5 class="fw-bold">Intégration CI/CD</h5>
+                        <p class="small text-muted">Connexion aisée à GitHub, GitLab et Jenkins pour des déploiements automatiques.</p>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-outline-primary mt-4 fw-bold rounded-pill">Voir la documentation API</a>
+            </div>
+            
+            <div class="col-lg-6 order-lg-1 text-center fade-in fade-in-2">
+                <div class="performance-image-container">
+                    <img src="images/ecosystem.jpg" alt="Illustration des intégrations et outils DevOps" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="scalability" class="py-7">
+    <div class="container">
+
+        <h2 class="text-center fw-bold display-5 title-glow mb-5">
+            Scalabilité et Gestion Intelligente
+        </h2>
+        <p class="lead text-center text-muted mb-6 mx-auto" style="max-width: 800px;">
+            Déployez, gérez et adaptez vos ressources en quelques clics grâce à notre console intuitive et nos APIs puissantes.
+        </p>
+
+        <div class="row g-4 mt-5">
+            
+            <div class="col-md-4 fade-in fade-in-1">
+                <div class="card-3d p-4 h-100 text-center">
+                    <i class="bi bi-bar-chart-line-fill icon-feature"></i>
+                    <h5 class="fw-bold">Auto-Scaling</h5>
+                    <p class="text-muted">Augmentez ou réduisez automatiquement la puissance de calcul selon la demande.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 fade-in fade-in-2">
+                <div class="card-3d p-4 h-100 text-center">
+                    <i class="bi bi-terminal-box icon-feature"></i>
+                    <h5 class="fw-bold">API Complète</h5>
+                    <p class="text-muted">Intégrez nos services directement dans vos workflows CI/CD et vos applications.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 fade-in fade-in-3">
+                <div class="card-3d p-4 h-100 text-center">
+                    <i class="bi bi-grid-3x3-gap-fill icon-feature"></i>
+                    <h5 class="fw-bold">Gestion Simplifiée</h5>
+                    <p class="text-muted">Un seul tableau de bord pour surveiller et gérer l'ensemble de votre infrastructure.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<hr class="my-5 border-primary border-opacity-25 mx-auto" style="max-width: 80%;">
+
+<section id="support" class="py-7 bg-light">
+    <div class="container text-center">
+        
+        <h2 class="fw-bold display-5 title-glow mb-5">
+            Support Technique 24/7 de Niveau Expert
+        </h2>
+        <p class="lead text-muted mb-6 mx-auto" style="max-width: 800px;">
+            Vous n'êtes jamais seul. Notre équipe d'experts est disponible à toute heure pour vous garantir une tranquillité d'esprit totale.
+        </p>
+
+        <div class="row g-4 mt-5">
+            
+            <div class="col-md-4 fade-in fade-in-1">
+                <div class="card-3d p-4 h-100">
+                    <i class="bi bi-clock-history icon-feature text-accent"></i>
+                    <h5 class="fw-bold">Réponse en < 10 Minutes</h5>
+                    <p class="text-muted">Garantie sur tous les tickets critiques, jour et nuit.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 fade-in fade-in-2">
+                <div class="card-3d p-4 h-100">
+                    <i class="bi bi-telephone-inbound-fill icon-feature text-accent"></i>
+                    <h5 class="fw-bold">Assistance par Téléphone</h5>
+                    <p class="text-muted">Accès direct à nos ingénieurs pour une résolution rapide.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 fade-in fade-in-3">
+                <div class="card-3d p-4 h-100">
+                    <i class="bi bi-mortarboard-fill icon-feature text-accent"></i>
+                    <h5 class="fw-bold">Base de Connaissances</h5>
+                    <p class="text-muted">Tutoriels, guides et FAQ détaillés pour l'autonomie.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="cta" class="py-7 glass-section text-center footer-mt">
+    <div class="container fade-in fade-in-1">
+
+        <h2 class="fw-bold display-5 title-glow text-gradient">
+            Prêt à faire évoluer votre infrastructure ?
+        </h2>
+
+        <p class="lead mt-4 mb-5 text-muted mx-auto" style="max-width: 700px;">
+            Découvrez la différence qu'une plateforme réellement optimisée peut faire pour votre projet.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a class="btn btn-neon btn-lg shadow-lg" href="index.html#signup">
+                <i class="bi bi-person-workspace me-2"></i> Lancer l'Essai Gratuit
+            </a>
+            <a class="btn btn-outline-dark-creative btn-lg px-5 rounded-pill fw-bold" href="index.html#contact">
+                <i class="bi bi-chat-left-dots me-2"></i> Parler à un Expert
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<footer class="py-5 bg-dark text-white mt-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4 mb-4">
+                <a class="navbar-brand d-flex align-items-center mb-3" href="index.html">
+                    <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="40" class="me-2 rounded-circle">
+                    <strong class="text-gradient fs-5">Cloud2Connect</strong>
+                </a>
+                <p class="small text-white-50">
+                    Le Cloud repensé pour l'avenir. Performances, sécurité et évolutivité sans précédent.
+                </p>
+                <div class="mt-3">
+                    <a href="#" class="text-white-50 fs-4 me-3"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-white-50 fs-4 me-3"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-white-50 fs-4"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-primary">Explorer</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="index.html#services" class="text-white-50 text-decoration-none">Nos Services</a></li>
+                    <li class="mb-2"><a href="index.html#pricing" class="text-white-50 text-decoration-none">Plans Tarifaires</a></li>
+                    <li class="mb-2"><a href="fonctionnalites.html" class="text-white-50 text-decoration-none">Fonctionnalités Clés</a></li>
+                    <li class="mb-2"><a href="index.html#about" class="text-white-50 text-decoration-none">Notre Équipe</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-primary">Support</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="index.html#contact" class="text-white-50 text-decoration-none">Contactez-nous</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">FAQ</a></li>
+                    <li class="mb-2"><a href="#privacy" class="text-white-50 text-decoration-none">Politique de Confidentialité</a></li>
+                    <li><a href="#terms" class="text-white-50 text-decoration-none">Conditions d'Utilisation</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="row border-top border-secondary pt-4 mt-4">
+            <div class="col-12 text-center">
+                <p class="small mb-0 text-white-50">
+                    © 2025 Cloud2Connect. Tous droits réservés. Construit avec passion en France.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud2Connect — Contactez-nous</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           STYLE CRÉATIF ET MODERNE (Repris des autres pages)
+           ========================================================= */
+
+        /* --- 🎨 VARIABLES COULEUR & FOND --- */
+        :root {
+            --primary-color: #0d6efd; 
+            --secondary-color: #6610f2; 
+            --accent-color: #f28b1f; 
+            --text-dark: #222;
+            --bg-light: #f7f9fc;
+            --card-bg-glass: rgba(255, 255, 255, 0.75);
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.15);
+            --neon-blue-shadow: 0 0 15px rgba(13, 110, 253, 0.6);
+            --neon-orange-shadow: 0 0 20px rgba(242, 139, 31, 0.7);
+        }
+
+        /* Ajout d'une utilitaire pour un espacement plus grand */
+        .py-7 { padding-top: 6rem !important; padding-bottom: 6rem !important; } 
+        .py-8 { padding-top: 8rem !important; padding-bottom: 8rem !important; } 
+
+        /* ----------- 🌟 BASE TYPOGRAPHIE ET FOND ----------- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; 
+        }
+
+        /* --- 💡 TITRES ET EFFETS HALO --- */
+        .title-glow {
+            position: relative;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
+            letter-spacing: -0.5px;
+        }
+        .title-glow::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            animation: glowLine 3s infinite ease-in-out;
+        }
+        @keyframes glowLine {
+            0% { width: 40px; opacity: 0.6; }
+            50% { width: 90px; opacity: 1; }
+            100% { width: 40px; opacity: 0.6; }
+        }
+
+        /* ----------- ⚡ ELEMENTS INTERACTIFS (BOUTONS, NAV) ----------- */
+        .btn-neon {
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: var(--neon-blue-shadow); 
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: none;
+        }
+        .btn-neon:hover {
+            background: var(--accent-color);
+            box-shadow: var(--neon-orange-shadow), 0 0 40px rgba(242, 139, 31, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* NAVBAR CREATIVE AMELIORE */
+        .navbar-futuristic {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease-in-out;
+        }
+        .navbar-futuristic.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            border-bottom: none;
+        }
+        .nav-creative {
+            position: relative;
+            font-weight: 600;
+            padding: 10px 0;
+            margin: 0 12px;
+            overflow: hidden;
+            transition: color 0.3s;
+        }
+        .nav-creative::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        .nav-creative:hover::after {
+            width: 100%;
+        }
+        .nav-creative:hover {
+            color: var(--primary-color) !important;
+        }
+        /* État ACTIF du lien */
+        .nav-creative.active {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+        }
+        .nav-creative.active::after {
+            width: 100%;
+            height: 4px; 
+        }
+        .brand-hover:hover {
+            transform: scale(1.03);
+            transition: .3s;
+        }
+
+        /* ----------- 🧱 COMPOSANTS MODERNES (CARDS) ----------- */
+        .glass-card {
+            background: var(--card-bg-glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px !important; 
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        .glass-section {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(18px);
+            border-radius: 25px; 
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* HERO & HEADER spécifiques à la page */
+        .page-header {
+            background: radial-gradient(circle at 10% 20%, #eef4ff, #ffffff);
+            position: relative;
+            overflow: hidden; 
+            padding-top: 150px;
+            padding-bottom: 100px;
+            margin-bottom: 50px;
+            z-index: 1; 
+        }
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230d6efd' d='M0 50c0 27.614 22.386 50 50 50s50-22.386 50-50S77.614 0 50 0z' opacity='0.5' /%3E%3Cpath fill='%236610f2' d='M20 70c0 16.568 13.432 30 30 30s30-13.432 30-30-13.432-30-30-30z' opacity='0.3' /%3E%3C/svg%3E");
+            background-size: 150px;
+            animation: bgMove 40s linear infinite;
+            z-index: -1;
+        }
+        @keyframes bgMove {
+            from { background-position: 0 0; }
+            to { background-position: 150px 150px; }
+        }
+        
+        /* ANIMATION GENERALES */
+        .fade-in { animation: fadeIn .8s ease forwards; opacity: 0; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-1 { animation-delay: 0.2s; }
+        .fade-in-2 { animation-delay: 0.4s; }
+        .fade-in-3 { animation-delay: 0.6s; }
+
+        /* Styles spécifiques au formulaire */
+        .contact-form {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        /* Styles pour les cartes d'information */
+        .info-card {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        .info-card i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            filter: drop-shadow(0 0 5px rgba(242, 139, 31, 0.8));
+        }
+        .info-card h4 {
+            font-weight: 700;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+    </style>
+
+    <meta name="description" content="Contactez l'équipe Cloud2Connect pour le support, les ventes ou toute autre question.">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-futuristic py-3 sticky-top" id="mainNav">
+    <div class="container">
+        
+        <a class="navbar-brand d-flex align-items-center brand-hover" href="index.html">
+            <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="45" class="me-2 rounded-circle">
+            <strong class="text-gradient">Cloud2Connect</strong>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                
+                <li><a class="nav-link nav-creative" href="index.html">Accueil</a></li>
+                <li><a class="nav-link nav-creative" href="fonctionnalites.html">Fonctionnalités</a></li>
+                <li><a class="nav-link nav-creative" href="apropos.html">À propos</a></li>
+                <li><a class="nav-link nav-creative" href="services.html">Services</a></li> 
+                <li><a class="nav-link nav-creative" href="tarifs.html">Tarifs</a></li> 
+                <li><a class="nav-link nav-creative active" href="contact.html">Contact</a></li> <li><a class="btn btn-neon rounded-pill px-4 fw-bold shadow-lg" href="sign.html">Essayer Gratuitement</a></li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<section class="page-header">
+    <div class="container text-center fade-in">
+        <h1 class="display-3 fw-bold title-glow">
+            Parlons Cloud.
+        </h1>
+        <p class="lead text-muted mt-4 mx-auto" style="max-width: 700px;">
+            Que ce soit pour un support technique urgent, une question sur les ventes ou un partenariat, notre équipe est là pour vous 24/7.
+        </p>
+        </div>
+</section>
+
+
+<section id="contact-details" class="py-7">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-7 fade-in fade-in-1">
+                <div class="contact-form">
+                    <h3 class="fw-bold mb-4 text-gradient">Envoyez-nous un message</h3>
+
+                    <form action="traitement_contact.php" method="POST">
+                        <div class="mb-3">
+                            <label for="inputName" class="form-label fw-bold">Nom Complet</label>
+                            <input type="text" class="form-control" id="inputName" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label fw-bold">Adresse Email</label>
+                            <input type="email" class="form-control" id="inputEmail" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="selectSubject" class="form-label fw-bold">Sujet de la Demande</label>
+                            <select class="form-select" id="selectSubject" name="subject" required>
+                                <option selected>Sélectionner le sujet...</option>
+                                <option value="sales">Ventes / Devis Personnalisé</option>
+                                <option value="technical">Support Technique (Clients existants)</option>
+                                <option value="billing">Facturation / Comptabilité</option>
+                                <option value="partnership">Partenariats</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="textareaMessage" class="form-label fw-bold">Votre Message</label>
+                            <textarea class="form-control" id="textareaMessage" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-neon btn-lg w-100 fw-bold">
+                            <i class="bi bi-send-fill me-2"></i> Envoyer la Demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5 fade-in fade-in-2">
+                <h3 class="fw-bold mb-4">Ou Contactez-nous Directement</h3>
+                <p class="text-muted mb-4">Pour les urgences techniques ou les discussions d'affaires rapides.</p>
+
+                <div class="d-grid gap-3">
+                    <div class="info-card">
+                        <i class="bi bi-envelope-open-fill"></i>
+                        <h4>Email de Ventes</h4>
+                        <p class="mb-0 fw-bold">sales@cloud2connect.com</p>
+                        <p class="small text-white-50">Réponse garantie sous 4h ouvrées.</p>
+                    </div>
+
+                    <div class="info-card bg-secondary">
+                        <i class="bi bi-telephone-inbound-fill"></i>
+                        <h4>Support Téléphonique 24/7</h4>
+                        <p class="mb-0 fw-bold">+33 1 23 45 67 89</p>
+                        <p class="small text-white-50">Temps de réponse moyen: 3 minutes.</p>
+                    </div>
+                </div>
+
+                <hr class="my-4 text-primary">
+
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-geo-alt-fill text-primary fs-3"></i>
+                    <div>
+                        <h5 class="mb-0 fw-bold">Siège Social</h5>
+                        <p class="text-muted small mb-0">12 Rue du Cloud, 75008 Paris, France</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<footer class="py-5 bg-dark text-white mt-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4 mb-4">
+                <a class="d-flex align-items-center mb-3 footer-brand" href="index.html">
+                    <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="45" class="me-2 rounded-circle"> <strong class="text-gradient fs-5">Cloud2Connect</strong>
+                </a>
+                <p class="small text-white-50">
+                    Le Cloud repensé pour l'avenir. Performances, sécurité et évolutivité sans précédent.
+                </p>
+                <div class="mt-3">
+                    <a href="" class="text-white-50 fs-4 me-3"><i class="bi bi-linkedin"></i></a>
+                    <a href="" class="text-white-50 fs-4 me-3"><i class="bi bi-twitter"></i></a>
+                    <a href="" class="text-white-50 fs-4"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-primary">Explorer</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="services.html" class="text-white-50 text-decoration-none">Nos Services</a></li>
+                    <li class="mb-2"><a href="tarifs.html" class="text-white-50 text-decoration-none">Plans Tarifaires</a></li>
+                    <li class="mb-2"><a href="fonctionnalites.html" class="text-white-50 text-decoration-none">Fonctionnalités Clés</a></li>
+                    <li class="mb-2"><a href="apropos.html" class="text-white-50 text-decoration-none">À Propos</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-primary">Support</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="contact.html" class="text-white-50 text-decoration-none">Contactez-nous</a></li>
+                    <li class="mb-2"><a href="tarifs.html#faq-billing" class="text-white-50 text-decoration-none">FAQ</a></li>
+                    <li class="mb-2"><a href="privacy" class="text-white-50 text-decoration-none">Politique de Confidentialité</a></li>
+                    <li><a href="terms" class="text-white-50 text-decoration-none">Conditions d'Utilisation</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="row border-top border-secondary pt-4 mt-4">
+            <div class="col-12 text-center">
+                <p class="small mb-0 text-white-50">
+                    © 2025 Cloud2Connect. Tous droits réservés. Construit avec passion en France.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Script pour la Navbar futuriste
+    document.addEventListener("DOMContentLoaded", function() {
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

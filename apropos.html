@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud2Connect — À Propos de Nous</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+            STYLE CRÉATIF ET MODERNE (Repris de index.html et fonctionnalites.html)
+            ========================================================= */
+
+        /* --- 🎨 VARIABLES COULEUR & FOND --- */
+        :root {
+            --primary-color: #0d6efd; 
+            --secondary-color: #6610f2; 
+            --accent-color: #f28b1f; 
+            --text-dark: #222;
+            --bg-light: #f7f9fc;
+            --card-bg-glass: rgba(255, 255, 255, 0.75);
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.15);
+            --neon-blue-shadow: 0 0 15px rgba(13, 110, 253, 0.6);
+            --neon-orange-shadow: 0 0 20px rgba(242, 139, 31, 0.7);
+        }
+
+        /* Ajout d'une utilitaire pour un espacement plus grand */
+        .py-7 { padding-top: 6rem !important; padding-bottom: 6rem !important; } /* ~96px */
+
+        /* ----------- 🌟 BASE TYPOGRAPHIE ET FOND ----------- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; 
+        }
+
+        /* --- 💡 TITRES ET EFFETS HALO --- */
+        .title-glow {
+            position: relative;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
+            letter-spacing: -0.5px;
+        }
+        .title-glow::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            animation: glowLine 3s infinite ease-in-out;
+        }
+        @keyframes glowLine {
+            0% { width: 40px; opacity: 0.6; }
+            50% { width: 90px; opacity: 1; }
+            100% { width: 40px; opacity: 0.6; }
+        }
+
+        /* ----------- ⚡ ELEMENTS INTERACTIFS (BOUTONS, NAV) ----------- */
+        .btn-neon {
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: var(--neon-blue-shadow); 
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: none;
+        }
+        .btn-neon:hover {
+            background: var(--accent-color);
+            box-shadow: var(--neon-orange-shadow), 0 0 40px rgba(242, 139, 31, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* NAVBAR CREATIVE AMELIORE */
+        .navbar-futuristic {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease-in-out;
+        }
+        .navbar-futuristic.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            border-bottom: none;
+        }
+        .nav-creative {
+            position: relative;
+            font-weight: 600;
+            padding: 10px 0;
+            margin: 0 12px;
+            overflow: hidden;
+            transition: color 0.3s;
+        }
+        .nav-creative::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        .nav-creative:hover::after {
+            width: 100%;
+        }
+        .nav-creative:hover {
+            color: var(--primary-color) !important;
+        }
+        /* État ACTIF du lien */
+        .nav-creative.active {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+        }
+        .nav-creative.active::after {
+            width: 100%;
+            height: 4px; 
+        }
+        .brand-hover:hover {
+            transform: scale(1.03);
+            transition: .3s;
+        }
+
+        /* ----------- 🧱 COMPOSANTS MODERNES (CARDS) ----------- */
+        .glass-card {
+            background: var(--card-bg-glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px !important; 
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        .glass-section {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(18px);
+            border-radius: 25px; 
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* HERO & HEADER spécifiques à la page */
+        .page-header {
+            background: radial-gradient(circle at 80% 90%, #eef4ff, #ffffff);
+            position: relative;
+            overflow: hidden; 
+            padding-top: 150px;
+            padding-bottom: 100px;
+            margin-bottom: 50px;
+            z-index: 1; 
+        }
+        /* Effet de fond animé pour le header */
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230d6efd' d='M0 50c0 27.614 22.386 50 50 50s50-22.386 50-50S77.614 0 50 0z' opacity='0.5' /%3E%3Cpath fill='%236610f2' d='M20 70c0 16.568 13.432 30 30 30s30-13.432 30-30-13.432-30-30-30z' opacity='0.3' /%3E%3Cpath fill='%23f28b1f' d='M70 20c0 16.568 13.432 30 30 30s30-13.432 30-30-13.432-30-30-30z' opacity='0.2' /%3E%3C/svg%3E");
+            background-size: 150px;
+            animation: bgMove 40s linear infinite;
+            z-index: -1;
+        }
+        @keyframes bgMove {
+            from { background-position: 0 0; }
+            to { background-position: 150px 150px; }
+        }
+        
+        /* ANIMATION GENERALES */
+        .fade-in { animation: fadeIn .8s ease forwards; opacity: 0; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-1 { animation-delay: 0.2s; }
+        .fade-in-2 { animation-delay: 0.4s; }
+        .fade-in-3 { animation-delay: 0.6s; }
+        .fade-in-4 { animation-delay: 0.8s; }
+
+        /* Styles spécifiques à la page À Propos */
+
+        /* Image d'équipe (pour une illustration du "Siège Social" ou "Équipe") */
+        .team-image-container {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s;
+        }
+        .team-image-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Cartes de Membres de l'Équipe */
+        .member-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-subtle);
+            transition: transform 0.4s, box-shadow 0.4s;
+            overflow: hidden;
+            text-align: center;
+        }
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .member-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        .member-card-body {
+            padding: 20px;
+        }
+        .social-icons a {
+            color: var(--primary-color);
+            margin: 0 5px;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Ajustement du Brand dans le Footer pour la cohérence */
+        .footer-brand .text-gradient {
+            /* Assure que le dégradé est visible même si le conteneur est plus petit */
+            display: inline-block;
+        }
+    </style>
+
+    <meta name="description" content="Découvrez l'histoire, la mission et l'équipe derrière Cloud2Connect, votre partenaire Cloud de confiance.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-futuristic py-3 sticky-top" id="mainNav">
+    <div class="container">
+        
+        <a class="navbar-brand d-flex align-items-center brand-hover" href="index.html">
+            <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="45" class="me-2 rounded-circle">
+            <strong class="text-gradient">Cloud2Connect</strong>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                
+                <li><a class="nav-link nav-creative" href="index.html">Accueil</a></li>
+                <li><a class="nav-link nav-creative" href="fonctionnalites.html">Fonctionnalités</a></li>
+                <li><a class="nav-link nav-creative active" href="apropos.html">À propos</a></li>
+                <li><a class="nav-link nav-creative" href="services.html">Services</a></li>
+                <li><a class="nav-link nav-creative" href="tarifs.html">Tarifs</a></li>
+
+                <li><a class="btn btn-outline-primary rounded-pill px-4 fw-bold" href="contact.ht4">Contact</a></li>
+                <li><a class="btn btn-neon rounded-pill px-4 fw-bold shadow-lg" href="sign.html">Essayer Gratuitement</a></li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<section class="page-header">
+    <div class="container text-center fade-in">
+        <h1 class="display-3 fw-bold title-glow">
+            L'Histoire de Cloud2Connect
+        </h1>
+        <p class="lead text-muted mt-4 mx-auto" style="max-width: 700px;">
+            Notre mission : rendre la puissance du Cloud accessible, sécurisée et ultra-rapide pour les innovateurs du monde entier.
+        </p>
+        </div>
+</section>
+
+
+<section id="mission" class="py-7">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            
+            <div class="col-lg-6 fade-in fade-in-1">
+                <h2 class="fw-bold display-5 mb-4 text-gradient">Notre Mission : Innover sans Limite</h2>
+                <p class="fs-5 text-dark">
+                    Chez Cloud2Connect, nous croyons que l'infrastructure cloud ne devrait pas être un obstacle, mais un accélérateur. Notre mission est de fournir une plateforme où la complexité est gérée en coulisse, laissant nos clients se concentrer sur l'innovation.
+                </p>
+                <p class="text-muted border-start border-5 border-primary ps-3 mt-4">
+                    "Créer le futur nécessite des fondations solides. Nous sommes ces fondations." - <em class="fw-bold">Sophie Dubois, CTO</em>
+                </p>
+                <ul class="list-unstyled mt-4">
+                    <li class="mb-2"><i class="bi bi-rocket-takeoff text-accent me-2"></i> **Vision :** Le Cloud le plus performant et le plus respectueux de l'environnement.</li>
+                    <li class="mb-2"><i class="bi bi-lightbulb text-accent me-2"></i> **Valeurs :** Transparence, Sécurité et Excellence Opérationnelle.</li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-6 text-center fade-in fade-in-2">
+                <div class="team-image-container">
+                    <img src="images/mission.jpg" alt="Illustration de la Mission Cloud2Connect" class="img-fluid w-75 d-block mx-auto">
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<hr class="my-5 border-primary border-opacity-25 mx-auto" style="max-width: 80%;">
+
+<section id="story" class="py-7 bg-light">
+    <div class="container">
+        
+        <h2 class="text-center fw-bold display-5 title-glow mb-5">
+            Notre Histoire en Quelques Dates Clés
+        </h2>
+        
+        <div class="row g-4 mt-5">
+            
+            <div class="col-md-3 fade-in fade-in-1">
+                <div class="glass-card p-4 h-100 text-center">
+                    <h3 class="display-4 fw-bold text-gradient mb-3">2018</h3>
+                    <p class="fw-bold text-dark">Fondation</p>
+                    <p class="small text-muted">Lancement du projet par deux ingénieurs avec une vision de Cloud haute performance.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 fade-in fade-in-2">
+                <div class="glass-card p-4 h-100 text-center">
+                    <h3 class="display-4 fw-bold text-gradient mb-3">2020</h3>
+                    <p class="fw-bold text-dark">Lancement Public</p>
+                    <p class="small text-muted">Ouverture du premier Data Center européen et acquisition des 1000 premiers clients.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 fade-in fade-in-3">
+                <div class="glass-card p-4 h-100 text-center">
+                    <h3 class="display-4 fw-bold text-gradient mb-3">2023</h3>
+                    <p class="fw-bold text-dark">Expansion Globale</p>
+                    <p class="small text-muted">Déploiement de notre CDN mondial et obtention de la certification ISO 27001.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 fade-in fade-in-4">
+                <div class="glass-card p-4 h-100 text-center">
+                    <h3 class="display-4 fw-bold text-gradient mb-3">Aujourd'hui</h3>
+                    <p class="fw-bold text-dark">Leader de l'innovation</p>
+                    <p class="small text-muted">Plus de 15 000 entreprises nous font confiance pour leur infrastructure critique.</p>
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+<section id="chart-stats" class="py-7 bg-light">
+    <div class="container">
+        
+        <h2 class="text-center fw-bold display-5 title-glow mb-5">
+            Notre Croissance Client
+        </h2>
+        
+        <div class="glass-section p-5 mx-auto" style="max-width: 900px;">
+            <p class="lead text-center mb-4 text-dark">
+                Évolution du nombre d'entreprises hébergées sur Cloud2Connect depuis notre lancement.
+            </p>
+            <div class="chart-container" style="height: 350px;">
+                <canvas id="clientGrowthChart"></canvas>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<hr class="my-5 border-primary border-opacity-25 mx-auto" style="max-width: 80%;">
+
+<hr class="my-5 border-primary border-opacity-25 mx-auto" style="max-width: 80%;">
+
+<section id="team" class="py-7">
+    <div class="container">
+        
+        <h2 class="text-center fw-bold display-5 title-glow mb-6">
+            Rencontrez Notre Équipe de Visionnaires
+        </h2>
+
+        <div class="row g-4 justify-content-center">
+            
+            <div class="col-lg-4 col-md-6 fade-in fade-in-1">
+                <div class="member-card">
+                    <img src="images/CEO.jpg" alt="Photo de Marc Lefevre (CEO)"class="img-fluid w-75 d-block mx-auto"> 
+                    <div class="member-card-body">
+                        <h4 class="fw-bold text-primary">Amine Mannai</h4>
+                        <p class="text-accent fw-bold">CEO & Co-Fondateur</p>
+                        <p class="small text-muted">Expert en stratégie d'entreprise et visionnaire du marché Cloud.</p>
+                        <div class="social-icons">
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                            <a href=""><i class="bi bi-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 fade-in fade-in-2">
+                <div class="member-card">
+                    <img src="images/cto.jpg" alt="Photo de Sophie Dubois (CTO)"class="img-fluid w-75 d-block mx-auto">
+                    <div class="member-card-body">
+                        <h4 class="fw-bold text-primary">Asma Fares</h4>
+                        <p class="text-accent fw-bold">CTO & Architecte Cloud</p>
+                        <p class="small text-muted">Dirige le développement technique et garantit la performance de l'infrastructure.</p>
+                        <div class="social-icons">
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                            <a href=""><i class="bi bi-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in fade-in-3">
+                <div class="member-card">
+                    <img src="images/CEO1.jpg" alt="Photo de David Moreau (Directeur Commercial)"class="img-fluid w-75 d-block mx-auto">
+                    <div class="member-card-body">
+                        <h4 class="fw-bold text-primary">Assim Abidi</h4>
+                        <p class="text-accent fw-bold">Directeur Commercial</p>
+                        <p class="small text-muted">Responsable de l'expansion du marché et des relations avec les grands comptes.</p>
+                        <div class="social-icons">
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+</section>
+
+
+<section id="cta" class="py-7 glass-section text-center">
+    <div class="container fade-in fade-in-1">
+
+        <h2 class="fw-bold display-5 title-glow text-gradient">
+            Faites partie de notre histoire.
+        </h2>
+
+        <p class="lead mt-4 mb-5 text-muted mx-auto" style="max-width: 700px;">
+            Rejoignez les milliers d'innovateurs qui font confiance à Cloud2Connect pour leurs ambitions.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a class="btn btn-neon btn-lg shadow-lg" href="index.html#signup">
+                <i class="bi bi-person-workspace me-2"></i> Lancer l'Essai Gratuit
+            </a>
+            <a class="btn btn-outline-dark btn-lg px-5 rounded-pill fw-bold" href="index.html#contact">
+                <i class="bi bi-chat-left-dots me-2"></i> Contacter l'Équipe
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<footer class="py-5 bg-dark text-white mt-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4 mb-4">
+                <a class="d-flex align-items-center mb-3 footer-brand" href="index.html">
+                    <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="45" class="me-2 rounded-circle"> <strong class="text-gradient fs-5">Cloud2Connect</strong>
+                </a>
+                <p class="small text-white-50">
+                    Le Cloud repensé pour l'avenir. Performances, sécurité et évolutivité sans précédent.
+                </p>
+                <div class="mt-3">
+                    <a href="" class="text-white-50 fs-4 me-3"><i class="bi bi-linkedin"></i></a>
+                    <a href="" class="text-white-50 fs-4 me-3"><i class="bi bi-twitter"></i></a>
+                    <a href="" class="text-white-50 fs-4"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-primary">Explorer</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="index.html#services" class="text-white-50 text-decoration-none">Nos Services</a></li>
+                    <li class="mb-2"><a href="index.html#pricing" class="text-white-50 text-decoration-none">Plans Tarifaires</a></li>
+                    <li class="mb-2"><a href="fonctionnalites.html" class="text-white-50 text-decoration-none">Fonctionnalités Clés</a></li>
+                    <li class="mb-2"><a href="apropos.html" class="text-white-50 text-decoration-none">À Propos</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-primary">Support</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="index.html#contact" class="text-white-50 text-decoration-none">Contactez-nous</a></li>
+                    <li class="mb-2"><a href="" class="text-white-50 text-decoration-none">FAQ</a></li>
+                    <li class="mb-2"><a href="privacy" class="text-white-50 text-decoration-none">Politique de Confidentialité</a></li>
+                    <li><a href="terms" class="text-white-50 text-decoration-none">Conditions d'Utilisation</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="row border-top border-secondary pt-4 mt-4">
+            <div class="col-12 text-center">
+                <p class="small mb-0 text-white-50">
+                    © 2025 Cloud2Connect. Tous droits réservés. Construit avec passion en France.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Initialisation du script lors du chargement complet du DOM
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // --- 1. Gestion de la barre de navigation ---
+        const nav = document.getElementById('mainNav');
+        if (nav) { // Vérification de l'élément nav
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+        }
+        
+        // --- 2. Initialisation du Graphique Chart.js ---
+        
+        // Récupération des couleurs CSS :
+        const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+        const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim();
+        
+        const ctx = document.getElementById('clientGrowthChart');
+
+        // Création du graphique seulement si l'élément Canvas est trouvé
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line', 
+                data: {
+                    labels: ['2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: "Clients (en milliers)",
+                        data: [0.5, 1.2, 5, 8.5, 12, 15, 18], 
+                        
+                        // Utilisation de la couleur primaire avec opacité (~25%)
+                        backgroundColor: primaryColor + '40', 
+                        borderColor: primaryColor, 
+                        
+                        borderWidth: 3,
+                        tension: 0.4, 
+                        fill: true,
+                        pointBackgroundColor: accentColor 
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, 
+                    plugins: {
+                        legend: {
+                            display: false, 
+                        },
+                        title: {
+                            display: true,
+                            text: 'Croissance Annuelle des Clients (en milliers)',
+                            font: {
+                                size: 16,
+                                weight: '600'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Nombre de Clients (K)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+    });
+</script>
+</body>
+</html>

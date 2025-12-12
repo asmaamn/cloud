@@ -1,0 +1,225 @@
+/* =========================================================
+   STYLE CREATIF ET MODERNE
+   ========================================================= */
+
+/* --- 🎨 VARIABLES COULEUR & FOND --- */
+/* Assurez-vous que ces variables sont définies au niveau :root si elles ne le sont pas déjà par Bootstrap */
+:root {
+  --primary-color: var(--bs-blue, #0d6efd); /* Bleu principal */
+  --secondary-color: var(--bs-indigo, #6610f2); /* Indigo pour le dégradé */
+  --accent-color: var(--bs-orange, #f28b1f); /* Orange pour les accents/hovers */
+  --text-dark: #222;
+  --bg-light: #f7f9fc;
+  --card-bg-glass: rgba(255, 255, 255, 0.75);
+  --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.15);
+  --neon-blue-shadow: 0 0 15px rgba(13, 110, 253, 0.6);
+  --neon-orange-shadow: 0 0 20px rgba(242, 139, 31, 0.7);
+}
+
+/* ----------- 🌟 BASE TYPOGRAPHIE ET FOND ----------- */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6; /* Améliore la lisibilité */
+}
+
+/* Dégradé de Texte */
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Optionnel : pour les navigateurs qui ne supportent pas -webkit- */
+  background-clip: text; 
+}
+
+
+/* --- 💡 TITRES ET EFFETS HALO --- */
+.title-glow {
+  position: relative;
+  font-weight: 900; /* Plus impactant */
+  color: var(--text-dark); /* Rendre le texte sombre pour contraster avec le halo */
+  text-shadow: 0 0 10px rgba(13, 110, 253, 0.25); /* Halo bleu plus subtil */
+  letter-spacing: -0.5px;
+}
+
+.title-glow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -15px; /* Plus éloigné */
+  transform: translateX(-50%);
+  width: 90px; /* Plus large */
+  height: 5px; /* Plus épais */
+  border-radius: 5px;
+  /* Utiliser des variables pour le dégradé */
+  background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+  animation: glowLine 3s infinite ease-in-out; /* Changement de l'animation pour un mouvement plus fluide */
+}
+
+@keyframes glowLine {
+  0% { width: 40px; opacity: 0.6; } /* Début fin */
+  50% { width: 90px; opacity: 1; } /* Milieu large */
+  100% { width: 40px; opacity: 0.6; } /* Fin fin */
+}
+
+
+/* ----------- ⚡ ELEMENTS INTERACTIFS (BOUTONS, BADGES) ----------- */
+
+/* --- BOUTONS NEON AMELIORES --- */
+.btn-neon {
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: 12px; /* Légèrement moins arrondi */
+  padding: 12px 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  /* Utilisation de la variable d'ombre neon */
+  box-shadow: var(--neon-blue-shadow); 
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transition plus sophistiquée */
+  border: none; /* S'assurer qu'il n'y a pas de bordure Bootstrap par défaut */
+}
+
+.btn-neon:hover {
+  background: var(--accent-color); /* Orange à l'hover */
+  /* Ombre neon orange + léger lift */
+  box-shadow: var(--neon-orange-shadow), 0 0 40px rgba(242, 139, 31, 0.4);
+  transform: translateY(-5px); /* Lift plus prononcé */
+}
+
+/* --- BADGE PULSE REVISITÉ --- */
+.badge-pulse {
+  display: inline-block;
+  background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+  color: white;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  animation: pulse 2s infinite ease-out;
+  letter-spacing: 0.3px;
+  box-shadow: 0 0 8px rgba(242, 139, 31, 0.5);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 20px rgba(13, 110, 253, 0.6); } /* Ombre plus forte au pic */
+}
+
+
+/* ----------- 🧱 COMPOSANTS MODERNES (CARDS, NAV) ----------- */
+
+/* --- CARD 3D TILT + SHINE AFFINE --- */
+.card-3d {
+  background: white;
+  border-radius: 20px; /* Plus d'arrondi */
+  padding: 30px;
+  position: relative;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
+  overflow: hidden;
+  will-change: transform; /* Optimisation de la performance */
+}
+
+.card-3d::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%; /* Début plus loin */
+  width: 60%; /* Plus large */
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.5), transparent); /* Plus de brillance */
+  transform: skewX(-30deg); /* Angle plus prononcé */
+  transition: 0.8s ease-in-out;
+}
+
+.card-3d:hover::before {
+  left: 150%;
+}
+
+.card-3d:hover {
+  /* Rotation 3D plus douce et légère */
+  transform: translateY(-15px) rotateX(1deg) rotateY(1deg); 
+  box-shadow: var(--shadow-hover);
+}
+
+/* --- GLASSMORPHISM SECTIONS AMELIORE --- */
+.glass-section, .glass-card {
+  /* Fusion des deux classes pour uniformiser le style Glass */
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(20px); /* Blur plus fort */
+  border-radius: 25px; /* Arrondi plus généreux */
+  border: 1px solid rgba(255, 255, 255, 0.5); /* Bordure plus visible */
+  box-shadow: var(--shadow-subtle);
+}
+.glass-section {
+  padding: 60px 40px; 
+}
+.glass-card {
+  padding: 25px;
+}
+
+
+/* --- NAVBAR FUTURISTE/CREATIVE --- */
+.nav-futuristic a, .nav-creative {
+  position: relative;
+  font-weight: 600;
+  padding: 10px 0; /* Padding vertical seulement, l'espacement horizontal est géré par Bootstrap */
+  margin: 0 12px;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+
+.nav-futuristic a::before, .nav-creative::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%; /* Démarrage centré */
+  transform: translateX(-50%);
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Animation plus dynamique */
+  border-radius: 2px;
+}
+
+.nav-futuristic a:hover::before, .nav-creative:hover::after {
+  width: 100%;
+}
+.nav-futuristic a:hover, .nav-creative:hover {
+  color: var(--primary-color) !important;
+}
+
+/* --- EFFET MESH BACKGROUND AFFINÉ --- */
+.mesh-bg {
+  /* Les gradients sont plus subtils et utilisent les couleurs primaires/accent */
+  background: radial-gradient(circle at 15% 25%, rgba(13, 110, 253, 0.15) 10%, transparent 40%),
+              radial-gradient(circle at 85% 75%, rgba(242, 139, 31, 0.1) 10%, transparent 45%);
+}
+
+/* ----------- 🖼️ IMAGE & COMPOSANTS SPÉCIFIQUES ----------- */
+
+/* --- IMAGE GLOW --- */
+.image-glow img {
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+  transition: all 0.4s ease-in-out;
+}
+.image-glow img:hover {
+  transform: scale(1.05); /* Zoom plus doux */
+  box-shadow: 0 0 50px rgba(13, 110, 253, 0.5); /* Halo plus intense */
+}
+
+/* --- CARD SERVICES AMELIORE --- */
+.service-card {
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08); 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Effet "pop" au hover */
+}
+.service-card:hover {
+  transform: translateY(-15px) rotateZ(0.5deg); /* Petit tilt pour un effet 3D */
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-color);
+}

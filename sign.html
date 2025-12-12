@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud2Connect — Démarrer l'Essai Gratuit de 7 Jours</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           STYLE CRÉATIF ET MODERNE (Repris des autres pages)
+           ========================================================= */
+
+        /* --- 🎨 VARIABLES COULEUR & FOND --- */
+        :root {
+            --primary-color: #0d6efd; 
+            --secondary-color: #6610f2; 
+            --accent-color: #f28b1f; 
+            --text-dark: #222;
+            --bg-light: #f7f9fc;
+            --card-bg-glass: rgba(255, 255, 255, 0.75);
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.15);
+            --neon-blue-shadow: 0 0 15px rgba(13, 110, 253, 0.6);
+            --neon-orange-shadow: 0 0 20px rgba(242, 139, 31, 0.7);
+        }
+
+        /* Ajout d'une utilitaire pour un espacement plus grand */
+        .py-7 { padding-top: 6rem !important; padding-bottom: 6rem !important; } 
+        .py-8 { padding-top: 8rem !important; padding-bottom: 8rem !important; } 
+
+        /* ----------- 🌟 BASE TYPOGRAPHIE ET FOND ----------- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; 
+        }
+
+        /* --- 💡 TITRES ET EFFETS HALO --- */
+        .title-glow {
+            position: relative;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
+            letter-spacing: -0.5px;
+        }
+        .title-glow::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            animation: glowLine 3s infinite ease-in-out;
+        }
+        @keyframes glowLine {
+            0% { width: 40px; opacity: 0.6; }
+            50% { width: 90px; opacity: 1; }
+            100% { width: 40px; opacity: 0.6; }
+        }
+
+        /* ----------- ⚡ ELEMENTS INTERACTIFS (BOUTONS, NAV) ----------- */
+        .btn-neon {
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: var(--neon-blue-shadow); 
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: none;
+        }
+        .btn-neon:hover {
+            background: var(--accent-color);
+            box-shadow: var(--neon-orange-shadow), 0 0 40px rgba(242, 139, 31, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* NAVBAR (Simplifiée pour cette page CTA) */
+        .navbar-futuristic {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease-in-out;
+        }
+        .brand-hover:hover {
+            transform: scale(1.03);
+            transition: .3s;
+        }
+
+        /* ----------- 🧱 COMPOSANTS MODERNES (CARDS) ----------- */
+        .glass-card {
+            background: var(--card-bg-glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px !important; 
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        /* HERO & HEADER spécifiques à la page */
+        .page-header {
+            background: radial-gradient(circle at 10% 20%, #eef4ff, #ffffff);
+            position: relative;
+            overflow: hidden; 
+            padding-top: 150px;
+            padding-bottom: 80px;
+            margin-bottom: 30px;
+            z-index: 1; 
+        }
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230d6efd' d='M0 50c0 27.614 22.386 50 50 50s50-22.386 50-50S77.614 0 50 0z' opacity='0.5' /%3E%3Cpath fill='%236610f2' d='M20 70c0 16.568 13.432 30 30 30s30-13.432 30-30-13.432-30-30-30z' opacity='0.3' /%3E%3C/svg%3E");
+            background-size: 150px;
+            animation: bgMove 40s linear infinite;
+            z-index: -1;
+        }
+        @keyframes bgMove {
+            from { background-position: 0 0; }
+            to { background-position: 150px 150px; }
+        }
+        
+        /* ANIMATION GENERALES */
+        .fade-in { animation: fadeIn .8s ease forwards; opacity: 0; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-1 { animation-delay: 0.2s; }
+        .fade-in-2 { animation-delay: 0.4s; }
+        .fade-in-3 { animation-delay: 0.6s; }
+
+        /* Styles spécifiques au formulaire d'inscription */
+        .signup-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            background: white; 
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        .no-credit-card {
+            background-color: #e6f0ff;
+            color: var(--primary-color);
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 600;
+        }
+        .benefits-list li {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .benefits-list .bi {
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+    </style>
+
+    <meta name="description" content="Démarrez votre essai gratuit de 7 jours chez Cloud2Connect. Aucune carte de crédit requise.">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-futuristic py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center brand-hover" href="index.html">
+            <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="45" class="me-2 rounded-circle">
+            <strong class="text-gradient">Cloud2Connect</strong>
+        </a>
+        <a class="btn btn-outline-primary rounded-pill px-4 fw-bold d-none d-sm-block" href="contact.html">Besoin d'aide ?</a>
+    </div>
+</nav>
+
+
+<section class="page-header text-center">
+    <div class="container fade-in">
+        <h1 class="display-3 fw-bold title-glow">
+            🚀 Commencez Votre Essai Gratuit
+        </h1>
+        <p class="lead text-muted mt-4 mx-auto" style="max-width: 700px;">
+            Accédez immédiatement à la puissance de notre Cloud **pendant 7 jours, sans engagement et sans carte de crédit**.
+        </p>
+    </div>
+</section>
+
+<section id="signup-form" class="pb-7">
+    <div class="container">
+        <div class="row justify-content-center">
+            
+            <div class="col-lg-10">
+                <div class="row g-5">
+
+                    <div class="col-md-7 fade-in fade-in-1">
+                        <div class="signup-form-container">
+                            <h3 class="fw-bold mb-4 text-center">Créez votre compte en 30 secondes</h3>
+                            
+                            <div class="no-credit-card text-center mb-4">
+                                <i class="bi bi-credit-card-slash-fill me-2"></i> **Aucune Carte de Crédit Requise**
+                            </div>
+
+                            <form action="traitement_inscription.php" method="POST">
+                                <div class="mb-3">
+                                    <label for="inputEmailSignup" class="form-label fw-bold">Adresse Email Professionnelle</label>
+                                    <input type="email" class="form-control" id="inputEmailSignup" name="email" placeholder="votre@email.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="inputPasswordSignup" class="form-label fw-bold">Mot de Passe (8+ caractères)</label>
+                                    <input type="password" class="form-control" id="inputPasswordSignup" name="password" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="inputCompanyName" class="form-label fw-bold">Nom de votre Société / Projet</label>
+                                    <input type="text" class="form-control" id="inputCompanyName" name="company" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-neon btn-lg w-100 fw-bold shadow-lg">
+                                    <i class="bi bi-arrow-right-circle-fill me-2"></i> Activer l'Essai Gratuit
+                                </button>
+                                
+                                <p class="text-center small text-muted mt-3">
+                                    En cliquant, vous acceptez nos <a href="terms.html" class="text-primary text-decoration-none">Conditions d'Utilisation</a> et notre <a href="privacy.html" class="text-primary text-decoration-none">Politique de Confidentialité</a>.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 fade-in fade-in-2">
+                        <h4 class="fw-bold mb-4 text-gradient">Ce que vous obtiendrez immédiatement :</h4>
+                        
+                        <ul class="list-unstyled benefits-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Accès complet au Plan Standard (7 jours).</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 50 GB de Stockage NVMe ultra-rapide.</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Mise en ligne de votre premier projet en minutes.</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Support Technique d'aide au démarrage.</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Migrez vers un plan payant sans interruption.</li>
+                        </ul>
+                        
+                        <div class="glass-card mt-5 p-4">
+                            <h5 class="fw-bold text-dark">Une question ?</h5>
+                            <p class="small text-muted">Notre équipe est disponible 24/7 pour vous accompagner dans votre premier déploiement.</p>
+                            <a href="contact.html" class="btn btn-outline-dark w-100 rounded-pill fw-bold">Contacter l'Assistance</a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<footer class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row border-top border-secondary pt-4">
+            <div class="col-12 text-center">
+                <p class="small mb-0 text-white-50">
+                    © 2025 Cloud2Connect. Tous droits réservés. <a href="terms.html" class="text-white-50 text-decoration-none">Conditions</a> | <a href="privacy.html" class="text-white-50 text-decoration-none">Confidentialité</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1566 @@
+<!doctype html>
+
+<html lang="fr">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Cloud2Connect — Hébergement Cloud Innovant & Performance</title>
+
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+
+
+  <style>
+
+    /* =========================================================
+
+       STYLE CREATIF ET MODERNE
+
+       ========================================================= */
+
+
+
+    /* --- 🎨 VARIABLES COULEUR & FOND --- */
+
+    :root {
+
+      --primary-color: #0d6efd;
+
+      --secondary-color: #6610f2;
+
+      --accent-color: #f28b1f;
+
+      --text-dark: #222;
+
+      --bg-light: #f7f9fc;
+
+      --card-bg-glass: rgba(255, 255, 255, 0.75);
+
+      --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+      --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.15);
+
+      --neon-blue-shadow: 0 0 15px rgba(13, 110, 253, 0.6);
+
+      --neon-orange-shadow: 0 0 20px rgba(242, 139, 31, 0.7);
+
+    }
+
+
+
+    /* ----------- 🌟 BASE TYPOGRAPHIE ET FOND ----------- */
+
+    body {
+
+      font-family: 'Inter', sans-serif;
+
+      background: var(--bg-light);
+
+      color: var(--text-dark);
+
+      line-height: 1.6;
+
+    }
+
+    .text-gradient {
+
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+      background-clip: text;
+
+    }
+
+
+
+    /* --- 💡 TITRES ET EFFETS HALO --- */
+
+    .title-glow {
+
+      position: relative;
+
+      font-weight: 900;
+
+      color: var(--text-dark);
+
+      text-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
+
+      letter-spacing: -0.5px;
+
+    }
+
+    .title-glow::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 50%;
+
+      bottom: -15px;
+
+      transform: translateX(-50%);
+
+      width: 90px;
+
+      height: 5px;
+
+      border-radius: 5px;
+
+      background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+
+      animation: glowLine 3s infinite ease-in-out;
+
+    }
+
+    @keyframes glowLine {
+
+      0% { width: 40px; opacity: 0.6; }
+
+      50% { width: 90px; opacity: 1; }
+
+      100% { width: 40px; opacity: 0.6; }
+
+    }
+
+
+
+    /* ----------- ⚡ ELEMENTS INTERACTIFS (BOUTONS, NAV) ----------- */
+
+    .btn-neon {
+
+      background: var(--primary-color);
+
+      color: #fff;
+
+      border-radius: 12px;
+
+      padding: 12px 28px;
+
+      font-weight: 700;
+
+      letter-spacing: 1px;
+
+      box-shadow: var(--neon-blue-shadow);
+
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+      border: none;
+
+    }
+
+    .btn-neon:hover {
+
+      background: var(--accent-color);
+
+      box-shadow: var(--neon-orange-shadow), 0 0 40px rgba(242, 139, 31, 0.4);
+
+      transform: translateY(-5px);
+
+    }
+
+
+
+    /* NAVBAR CREATIVE AMELIORE */
+
+    .navbar-futuristic {
+
+        background: rgba(255, 255, 255, 0.9);
+
+        backdrop-filter: blur(10px);
+
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+        transition: all 0.4s ease-in-out;
+
+    }
+
+    .navbar-futuristic.scrolled {
+
+        background: rgba(255, 255, 255, 0.95);
+
+        backdrop-filter: blur(15px);
+
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+        border-bottom: none;
+
+    }
+
+    .nav-creative {
+
+      position: relative;
+
+      font-weight: 600;
+
+      padding: 10px 0;
+
+      margin: 0 12px;
+
+      overflow: hidden;
+
+      transition: color 0.3s;
+
+    }
+
+    .nav-creative::after {
+
+      content: "";
+
+      position: absolute;
+
+      bottom: -4px;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      width: 0%;
+
+      height: 3px;
+
+      background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+      border-radius: 2px;
+
+    }
+
+    .nav-creative:hover::after {
+
+      width: 100%;
+
+    }
+
+    .nav-creative:hover {
+
+      color: var(--primary-color) !important;
+
+    }
+
+    /* État ACTIF du lien */
+
+    .nav-creative.active {
+
+        color: var(--primary-color) !important;
+
+        font-weight: 700;
+
+    }
+
+    .nav-creative.active::after {
+
+        width: 100%;
+
+        height: 4px;
+
+    }
+
+    .brand-hover:hover {
+
+      transform: scale(1.03);
+
+      transition: .3s;
+
+    }
+
+    .badge-pulse {
+
+      display: inline-block;
+
+      background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+
+      color: white;
+
+      padding: 6px 14px;
+
+      border-radius: 50px;
+
+      font-weight: 600;
+
+      font-size: 0.8rem;
+
+      animation: pulse 2s infinite ease-out;
+
+      letter-spacing: 0.3px;
+
+      box-shadow: 0 0 8px rgba(242, 139, 31, 0.5);
+
+    }
+
+    @keyframes pulse {
+
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+
+      50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 20px rgba(13, 110, 253, 0.6); }
+
+    }
+
+
+
+    /* ----------- 🧱 COMPOSANTS MODERNES (CARDS) ----------- */
+
+    .glass-card {
+
+      background: var(--card-bg-glass);
+
+      backdrop-filter: blur(20px);
+
+      border-radius: 25px !important;
+
+      border: 1px solid rgba(255, 255, 255, 0.5);
+
+      box-shadow: var(--shadow-subtle);
+
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    }
+
+    .glass-card:hover {
+
+        transform: translateY(-5px);
+
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+
+    }
+
+    .card-3d {
+
+      background: white;
+
+      border-radius: 20px;
+
+      position: relative;
+
+      box-shadow: var(--shadow-subtle);
+
+      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
+
+      overflow: hidden;
+
+      will-change: transform;
+
+    }
+
+    .card-3d:hover {
+
+      transform: translateY(-15px) rotateX(1deg) rotateY(1deg);
+
+      box-shadow: var(--shadow-hover);
+
+    }
+
+    .glass-section {
+
+      background: rgba(255, 255, 255, 0.5);
+
+      backdrop-filter: blur(18px);
+
+      border-radius: 25px;
+
+      border: 1px solid rgba(255, 255, 255, 0.4);
+
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+
+    }
+
+    .image-glow img {
+
+      border-radius: 50%;
+
+      width: 180px;
+
+      height: 180px;
+
+      object-fit: cover;
+
+      box-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+
+      transition: all 0.4s ease-in-out;
+
+    }
+
+    .image-glow img:hover {
+
+      transform: scale(1.08);
+
+      box-shadow: 0 0 50px rgba(13, 110, 253, 0.5);
+
+    }
+
+   
+
+    /* HERO */
+
+    .hero {
+
+      background: radial-gradient(circle at 10% 20%, #eef4ff, #ffffff);
+
+      padding: 100px 0;
+
+    }
+
+    .hero img {
+
+        animation: float 4s ease-in-out infinite;
+
+    }
+
+    @keyframes float {
+
+      0% {transform:translateY(0);}
+
+      50% {transform:translateY(-15px);}
+
+      100% {transform:translateY(0);}
+
+    }
+
+
+
+    /* ANIMATION GENERALES */
+
+    .fade-in { animation: fadeIn .8s ease forwards; opacity: 0; }
+
+    @keyframes fadeIn {
+
+      from { opacity: 0; transform: translateY(20px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    .fade-in-1 { animation-delay: 0.2s; }
+
+    .fade-in-2 { animation-delay: 0.4s; }
+
+    .fade-in-3 { animation-delay: 0.6s; }
+
+   
+
+    /* TESTIMONIALS */
+
+    .testimonial-box {
+
+      border-left: 5px solid var(--primary-color);
+
+      padding: 25px;
+
+      transition: all 0.4s ease;
+
+    }
+
+    .testimonial-box:hover {
+
+      transform: translateY(-8px);
+
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+    }
+
+
+
+    /* PRICING */
+
+    .pricing-card .card-header {
+
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)) !important;
+
+      border-bottom: none;
+
+      font-size: 1.4rem;
+
+    }
+    /* Styles spécifiques au Chatbot */
+        #chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1050; /* Au-dessus de tous les éléments */
+        }
+        #chatbot-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-color); /* Couleur accentuée pour attirer l'attention */
+            color: white;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s;
+        }
+        #chatbot-button:hover {
+            background: var(--primary-color);
+            box-shadow: 0 4px 20px var(--neon-blue-shadow);
+        }
+        #chat-widget {
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            display: none; /* Caché par défaut */
+            flex-direction: column;
+            overflow: hidden;
+            position: absolute;
+            bottom: 80px; /* Positionné au-dessus du bouton */
+            right: 0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            transform-origin: bottom right;
+            animation: popIn 0.3s ease-out;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .chat-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f0f4f7;
+        }
+        .chat-input {
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            display: flex;
+        }
+        .chat-input input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin-right: 8px;
+        }
+        .chat-input button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-message {
+            max-width: 80%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 15px;
+            line-height: 1.4;
+        }
+        .chat-message.bot {
+            background: #e0f7fa;
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-top-left-radius: 5px;
+        }
+        .chat-message.user {
+            background: var(--primary-color);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        /* Styles pour le Simulateur de Coût */
+.config-slider {
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--bg-light);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.result-display {
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(102, 16, 242, 0.1));
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(13, 110, 253, 0.2);
+    border: 1px solid var(--primary-color);
+}
+.result-price {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+}
+.slider-label {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+/* Style pour la barre de progression (optionnel, pour faire correspondre les couleurs) */
+.form-range {
+    --bs-range-progress-width: var(--bs-range-progress-width, 0);
+    --bs-range-track-bg: #dee2e6; /* Gris clair */
+    --bs-range-progress-bg: var(--primary-color); /* Bleu principal */
+    background-color: var(--bs-range-track-bg);
+    background-image: linear-gradient(to right, var(--bs-range-progress-bg) var(--bs-range-progress-width), transparent var(--bs-range-progress-width));
+}
+/* Styles pour le Simulateur de Coût */
+.config-slider {
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--bg-light);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.result-display {
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(102, 16, 242, 0.1));
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(13, 110, 253, 0.2);
+    border: 1px solid var(--primary-color);
+}
+.result-price {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+}
+.slider-label {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+/* Style pour la barre de progression (optionnel, pour faire correspondre les couleurs) */
+.form-range {
+    --bs-range-progress-width: var(--bs-range-progress-width, 0);
+    --bs-range-track-bg: #dee2e6; /* Gris clair */
+    --bs-range-progress-bg: var(--primary-color); /* Bleu principal */
+    background-color: var(--bs-range-track-bg);
+    background-image: linear-gradient(to right, var(--bs-range-progress-bg) var(--bs-range-progress-width), transparent var(--bs-range-progress-width));
+}
+
+  </style>
+
+
+
+  <meta name="description" content="Cloud2Connect — Solutions d’hébergement cloud performantes, sécurisées et évolutives.">
+
+</head>
+
+
+
+<body>
+
+
+
+<nav class="navbar navbar-expand-lg navbar-futuristic py-3 sticky-top" id="mainNav">
+
+  <div class="container">
+
+   
+
+    <a class="navbar-brand d-flex align-items-center brand-hover" href="#">
+
+      <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="45" class="me-2 rounded-circle">
+
+      <strong class="text-gradient">Cloud2Connect</strong>
+
+    </a>
+
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+
+       
+
+        <li><a class="nav-link nav-creative active" href="index.html">Accueil</a></li>
+
+        <li><a class="nav-link nav-creative" href="fonctionnalites.html">Fonctionnalités</a></li>
+
+        <li><a class="nav-link nav-creative " href="apropos.html">À propos</a></li>
+
+        <li><a class="nav-link nav-creative" href="services.html">Services</a></li>
+
+        <li><a class="nav-link nav-creative" href="tarifs.html">Tarifs</a></li>
+
+
+
+        <li><a class="btn btn-outline-primary rounded-pill px-4 fw-bold" href="contact.html">Contact</a></li>
+
+        <li><a class="btn btn-neon rounded-pill px-4 fw-bold shadow-lg" href="sign.html">Essayer Gratuitement</a></li>
+
+
+
+      </ul>
+
+    </div>
+
+
+
+  </div>
+
+</nav>
+
+
+
+
+
+<section class="hero mesh-bg">
+
+  <div class="container d-flex flex-column flex-lg-row align-items-center">
+
+
+
+    <div class="col-lg-6 fade-in">
+
+      <h1 class="display-4 fw-bold title-glow">
+
+        Le Cloud repensé pour la performance ultime
+
+      </h1>
+
+
+
+      <p class="lead mt-4 text-muted">
+
+        Boostez vos applications avec une plateforme intelligente,
+
+        rapide et conçue pour l’avenir. Votre infrastructure, sans compromis.
+
+      </p>
+
+
+
+      <div class="mt-4">
+
+        <span class="badge badge-pulse me-3">Ultra-rapide</span>
+
+        <span class="badge bg-dark me-2">IA Optimisée</span>
+
+        <span class="badge bg-secondary">SLA 99.99%</span>
+
+      </div>
+
+
+
+      <div class="d-flex gap-3 mt-5">
+
+        <a class="btn btn-neon btn-lg" href="sign.html">
+
+          <i class="bi bi-rocket-takeoff-fill me-2"></i> Lancer mon projet
+
+        </a>
+
+        <a class="btn btn-outline-dark btn-lg px-4 rounded-pill fw-bold" href="sign.html">
+
+          <i class="bi bi-search me-2"></i> Explorer les plans
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+
+
+
+    <div class="col-lg-6 text-center mt-5 mt-lg-0 fade-in fade-in-2">
+
+      <img src="images/cloud.jpg" alt="Illustration d'infrastructure Cloud" class="img-fluid shadow-lg rounded-4" style="max-width: 80%;">
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+
+
+<section id="about" class="py-6">
+
+  <div class="container">
+
+
+
+    <h2 class="text-center mb-5 fw-bold title-glow display-5">
+
+      Notre Vision et nos Valeurs
+
+    </h2>
+
+
+
+    <div class="row align-items-center g-5">
+
+
+
+      <div class="col-lg-6 text-center fade-in fade-in-1 order-lg-2">
+
+
+
+        <div class="image-glow mb-4">
+
+          <img src="images/teams.jpg"
+
+                class="img-fluid shadow-lg about-img"
+
+                alt="Équipe Cloud2Connect - Experts" width="180px">
+
+        </div>
+
+
+
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+
+          <span class="badge bg-primary fs-6"><i class="bi bi-people-fill me-1"></i> Experts Certifiés</span>
+
+          <span class="badge bg-dark fs-6"><i class="bi bi-cloud-check-fill me-1"></i> Cloud Durable</span>
+
+          <span class="badge bg-secondary fs-6"><i class="bi bi-globe me-1"></i> Présence Mondiale</span>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <div class="col-lg-6 fade-in fade-in-2 order-lg-1">
+
+
+
+        <div class="glass-card p-5 shadow-lg">
+
+          <p class="fs-4 fw-bold text-gradient mb-4">
+
+            Construire l'avenir du Web.
+
+          </p>
+
+
+
+          <ul class="list-unstyled fs-5">
+
+            <li class="mb-3"><i class="bi bi-lightning-charge-fill text-primary me-3"></i> **Simplicité & Intuition** : Une gestion fluide sans friction.</li>
+
+            <li class="mb-3"><i class="bi bi-speedometer2 text-primary me-3"></i> **Performance Pure** : Temps de latence quasi nul garantis.</li>
+
+            <li><i class="bi bi-shield-lock-fill text-primary me-3"></i> **Sécurité Absolue** : Protection multicouche et conforme RGPD.</li>
+
+          </ul>
+
+
+
+          <p class="mt-4 text-muted">
+
+            Nous accompagnons les entreprises, des startups aux grands comptes,
+
+            avec des solutions cloud sur mesure, sécurisées et respectueuses
+
+            de l’environnement.
+
+          </p>
+
+        </div>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+
+
+<section id="services" class="py-6 bg-light">
+  <div style="height: 100px;"></div> <section id="section-2" class="py-7"></section>
+
+  <div class="container fade-in">
+
+
+
+    <h2 class="text-center mb-5 fw-bold title-glow display-5">Services de Performance</h2>
+
+
+
+    <div class="row g-5">
+
+
+
+      <div class="col-md-4 fade-in fade-in-1">
+
+        <div class="card-3d p-0 h-100">
+
+          <img src="images/hbclouddd.jpg" class="card-img-top rounded-top-4" alt="Cloud Hosting">
+
+
+
+          <div class="p-4">
+
+            <span class="badge bg-primary mb-3 py-2 px-3 fw-bold">
+
+              <i class="bi bi-cloud-fill me-1"></i> Cloud
+
+            </span>
+
+
+
+            <h5 class="fw-bold mb-2">Hébergement Scalable</h5>
+
+            <p class="mb-0 text-muted">
+
+              Serveurs modernes, rapides et entièrement automatisés pour s'adapter à votre croissance.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-4 fade-in fade-in-2">
+
+        <div class="card-3d p-0 h-100">
+
+          <img src="images/server.jpg" class="card-img-top rounded-top-4" alt="CDN Global">
+
+
+
+          <div class="p-4">
+
+            <span class="badge bg-dark mb-3 py-2 px-3 fw-bold">
+
+              <i class="bi bi-globe2 me-1"></i> Performance
+
+            </span>
+
+
+
+            <h5 class="fw-bold mb-2">Réseau CDN Ultrarapide</h5>
+
+            <p class="mb-0 text-muted">
+
+              Distribution mondiale de contenu pour une accélération maximale de vos sites partout.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-4 fade-in fade-in-3">
+
+        <div class="card-3d p-0 h-100">
+
+          <img src="images/CDNn.jpg" class="card-img-top rounded-top-4" alt="Support Premium">
+
+
+
+          <div class="p-4">
+
+            <span class="badge bg-secondary mb-3 py-2 px-3 fw-bold">
+
+              <i class="bi bi-headset me-1"></i> Support
+
+            </span>
+
+
+
+            <h5 class="fw-bold mb-2">Assistance 24/7 Premium</h5>
+
+            <p class="mb-0 text-muted">
+
+              Assistance technique immédiate assurée par nos ingénieurs Cloud certifiés.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+
+
+
+
+<section id="testimonials" class="py-6">
+  <div style="height: 100px;"></div> <section id="section-2" class="py-7"></section>
+
+  <div class="container text-center fade-in">
+
+
+
+    <h2 class="mb-5 fw-bold title-glow display-5">Ce que nos clients disent</h2>
+
+
+
+    <div class="row g-4 mt-3">
+
+
+
+      <div class="col-md-6 fade-in fade-in-1">
+
+        <div class="testimonial-box glass-card shadow-sm text-start">
+
+          <i class="bi bi-quote display-5 text-primary"></i>
+
+          <p class="fs-5 mt-2">"Cloud2Connect a transformé notre infrastructure. Les performances sont incroyables, et la simplicité de gestion est un énorme plus."</p>
+
+          <small class="text-muted fw-bold d-block mt-3">— Sarah L., CTO chez Webly</small>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-6 fade-in fade-in-2">
+
+        <div class="testimonial-box glass-card shadow-sm text-start">
+
+          <i class="bi bi-quote display-5 text-primary"></i>
+
+          <p class="fs-5 mt-2">"Nous avons migré pour le support 24/7 et n'avons pas été déçus. Une équipe humaine, réactive et véritablement professionnelle."</p>
+
+          <small class="text-muted fw-bold d-block mt-3">— Karim M., Fondateur de DataX</small>
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+
+
+<section id="pricing" class="py-6 bg-light">
+  <div style="height: 100px;"></div> <section id="section-2" class="py-7"></section>
+
+  <div class="container text-center fade-in">
+
+
+
+    <h2 class="mb-5 fw-bold title-glow display-5">Choisissez le Plan Idéal</h2>
+
+
+
+    <div class="row g-4">
+
+
+
+      <div class="col-md-4 fade-in fade-in-1">
+
+        <div class="card-3d shadow-lg h-100 pricing-card">
+
+          <div class="card-header bg-primary text-white fw-bold">Starter</div>
+
+          <div class="card-body p-4">
+
+            <h3 class="fw-bold display-4 mb-3">$5</h3>
+
+            <span class="text-muted d-block mb-4">/ mois (Facturation annuelle)</span>
+
+            <ul class="list-unstyled fs-5 mt-3 text-start">
+
+              <li class="mb-2"><i class="bi bi-cpu me-2 text-primary"></i> 1 vCPU • 1GB RAM</li>
+
+              <li class="mb-2"><i class="bi bi-disc me-2 text-primary"></i> 25GB NVMe Ultra Fast</li>
+
+              <li><i class="bi bi-chat-dots me-2 text-primary"></i> Support Communautaire</li>
+
+            </ul>
+
+            <a href="#signup" class="btn btn-primary btn-lg mt-4 w-100 rounded-pill fw-bold">Démarrer</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-4 fade-in fade-in-2">
+
+        <div class="card-3d shadow-lg h-100 pricing-card border border-4 border-primary">
+
+          <div class="card-header bg-dark text-white fw-bold">Business <span class="badge bg-primary ms-2">POPULAIRE</span></div>
+
+          <div class="card-body p-4">
+
+            <h3 class="fw-bold display-4 mb-3">$30</h3>
+
+            <span class="text-muted d-block mb-4">/ mois (Facturation annuelle)</span>
+
+            <ul class="list-unstyled fs-5 mt-3 text-start">
+
+              <li class="mb-2"><i class="bi bi-cpu-fill me-2 text-dark"></i> 4 vCPU • 8GB RAM</li>
+
+              <li class="mb-2"><i class="bi bi-server me-2 text-dark"></i> 200GB NVMe & CDN</li>
+
+              <li><i class="bi bi-shield-check me-2 text-dark"></i> Snapshots & Support Premium</li>
+
+            </ul>
+
+            <a href="#signup" class="btn btn-neon btn-lg mt-4 w-100 rounded-pill fw-bold">Choisir ce Plan</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-4 fade-in fade-in-3">
+
+        <div class="card-3d shadow-lg h-100 pricing-card">
+
+          <div class="card-header bg-secondary text-white fw-bold">Entreprise</div>
+
+          <div class="card-body p-4">
+
+            <h3 class="fw-bold display-4 mb-3">Devis</h3>
+
+            <span class="text-muted d-block mb-4">Solution sur mesure</span>
+
+            <ul class="list-unstyled fs-5 mt-3 text-start">
+
+              <li class="mb-2"><i class="bi bi-building me-2 text-secondary"></i> Instances Dédiées</li>
+
+              <li class="mb-2"><i class="bi bi-award me-2 text-secondary"></i> SLA 99.999% Garanti</li>
+
+              <li><i class="bi bi-headset-fill me-2 text-secondary"></i> Support 24/7/365</li>
+
+            </ul>
+
+            <a href="#contact" class="btn btn-secondary btn-lg mt-4 w-100 rounded-pill fw-bold">Contacter l'Équipe</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+<section id="simulator" class="py-6">
+    <div style="height: 100px;"></div>
+    <div class="container fade-in">
+        <h2 class="text-center mb-5 fw-bold title-glow display-5">
+            Simulez Votre Configuration Cloud
+        </h2>
+
+        <div class="row g-5 align-items-center">
+
+            <div class="col-lg-7">
+                <div class="config-slider p-5 shadow-lg glass-card">
+                    <h4 class="fw-bold mb-4 text-gradient">Construisez votre Server sur Mesure</h4>
+
+                    <div class="mb-4">
+                        <label for="ram-slider" class="form-label slider-label">Mémoire RAM (<span id="ram-value">4</span> GB)</label>
+                        <input type="range" class="form-range" min="1" max="64" step="1" value="4" id="ram-slider">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="cpu-slider" class="form-label slider-label">vCPU Core (<span id="cpu-value">2</span> Core(s))</label>
+                        <input type="range" class="form-range" min="1" max="16" step="1" value="2" id="cpu-slider">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="storage-slider" class="form-label slider-label">Stockage NVMe (<span id="storage-value">50</span> GB)</label>
+                        <input type="range" class="form-range" min="10" max="1000" step="10" value="50" id="storage-slider">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 text-center">
+                <div class="result-display">
+                    <p class="fs-4 fw-light mb-0 text-dark">Estimation mensuelle</p>
+                    <h3 class="result-price text-gradient">
+                        $<span id="total-price">18.00</span>
+                    </h3>
+                    <p class="text-muted">Prix basé sur la configuration choisie</p>
+                    <a class="btn btn-neon btn-lg w-100 mt-3" href="#signup">Commander cette configuration</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="cta" class="py-6 glass-section text-center">
+  <div style="height: 100px;"></div> <section id="section-2" class="py-7">
+
+  </section>
+
+    <div class="container fade-in fade-in-1">
+
+
+
+        <h2 class="fw-bold display-5 title-glow text-gradient">
+
+            Prêt à faire évoluer votre infrastructure ?
+
+        </h2>
+
+
+
+        <p class="lead mt-4 mb-5 text-muted mx-auto" style="max-width: 700px;">
+
+            Rejoignez les milliers d'entreprises qui font confiance à Cloud2Connect pour des performances,
+
+            une sécurité et une évolutivité sans précédent.
+
+        </p>
+
+       
+
+        <div class="d-flex justify-content-center gap-3">
+
+            <a class="btn btn-neon btn-lg shadow-lg" href="sign.html">
+
+                <i class="bi bi-person-workspace me-2"></i> Lancer l'Essai Gratuit
+
+            </a>
+
+            <a class="btn btn-outline-dark btn-lg px-5 rounded-pill fw-bold" href="contact.html">
+
+                <i class="bi bi-chat-left-dots me-2"></i> Parler à un Expert
+
+            </a>
+
+        </div>
+
+
+
+    </div>
+
+</section>
+
+
+
+<footer class="py-5 bg-dark text-white mt-5">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+
+
+      <div class="col-md-4 mb-4">
+
+        <a class="navbar-brand d-flex align-items-center mb-3" href="#">
+
+          <img src="images/logo.jpg.jpg" alt="Logo Cloud2Connect" width="40" class="me-2 rounded-circle">
+
+          <strong class="text-gradient fs-5">Cloud2Connect</strong>
+
+        </a>
+
+        <p class="small text-white-50">
+
+          Le Cloud repensé pour l'avenir. Performances, sécurité et évolutivité sans précédent.
+
+        </p>
+
+        <div class="mt-3">
+
+          <a href="#" class="text-white-50 fs-4 me-3"><i class="bi bi-linkedin"></i></a>
+
+          <a href="#" class="text-white-50 fs-4 me-3"><i class="bi bi-twitter"></i></a>
+
+          <a href="#" class="text-white-50 fs-4"><i class="bi bi-github"></i></a>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-3 mb-4">
+
+        <h5 class="fw-bold mb-3 text-primary">Explorer</h5>
+
+        <ul class="list-unstyled small">
+
+          <li class="mb-2"><a href="#services" class="text-white-50 text-decoration-none">Nos Services</a></li>
+
+          <li class="mb-2"><a href="#pricing" class="text-white-50 text-decoration-none">Plans Tarifaires</a></li>
+
+          <li class="mb-2"><a href="fonctionnalites.html" class="text-white-50 text-decoration-none">Fonctionnalités Clés</a></li>
+
+          <li class="mb-2"><a href="#about" class="text-white-50 text-decoration-none">Notre Équipe</a></li>
+
+        </ul>
+
+      </div>
+
+
+
+      <div class="col-md-3 mb-4">
+
+        <h5 class="fw-bold mb-3 text-primary">Support</h5>
+
+        <ul class="list-unstyled small">
+
+          <li class="mb-2"><a href="#contact" class="text-white-50 text-decoration-none">Contactez-nous</a></li>
+
+          <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">FAQ</a></li>
+
+          <li class="mb-2"><a href="#privacy" class="text-white-50 text-decoration-none">Politique de Confidentialité</a></li>
+
+          <li><a href="#terms" class="text-white-50 text-decoration-none">Conditions d'Utilisation</a></li>
+
+        </ul>
+
+      </div>
+
+
+
+    </div>
+
+
+
+    <div class="row border-top border-secondary pt-4 mt-4">
+
+        <div class="col-12 text-center">
+
+            <p class="small mb-0 text-white-50">
+
+                © 2025 Cloud2Connect. Tous droits réservés. Construit avec passion en France.
+
+            </p>
+
+        </div>
+
+    </div>
+
+  </div>
+<div id="chatbot-container">
+    
+    <div id="chat-widget" style="display: none;">
+        <div class="chat-header">
+            <span>
+                <i class="bi bi-robot me-2"></i> Cloud2Connect Assistant
+            </span>
+            <button class="btn btn-sm btn-light p-0" onclick="toggleChatbot()">
+                <i class="bi bi-x-lg text-dark"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-message bot shadow-sm">
+                Bienvenue chez Cloud2Connect ! Comment puis-je vous aider aujourd'hui ? (Exemple : "Plans tarifaires", "Support", "Essai gratuit")
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input-text" placeholder="Posez votre question...">
+            <button onclick="sendMessage()">
+                <i class="bi bi-send"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div id="chatbot-button" onclick="toggleChatbot()">
+        <i class="bi bi-chat-dots-fill"></i>
+    </div>
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // --- Code Navbar (déjà existant) ---
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // --- Code Chatbot (déjà existant) ---
+        const chatInput = document.getElementById('chat-input-text');
+        if (chatInput) {
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        // --- Logique du Simulateur de Coût ---
+        const ramSlider = document.getElementById('ram-slider');
+        const cpuSlider = document.getElementById('cpu-slider');
+        const storageSlider = document.getElementById('storage-slider');
+        
+        // Vérifie si les éléments du simulateur existent avant d'exécuter
+        if (ramSlider && cpuSlider && storageSlider) { 
+            const ramValueSpan = document.getElementById('ram-value');
+            const cpuValueSpan = document.getElementById('cpu-value');
+            const storageValueSpan = document.getElementById('storage-value');
+            const totalPriceSpan = document.getElementById('total-price');
+
+            // Prix de base pour chaque composant (vous pouvez ajuster ces valeurs)
+            const BASE_COST = 5; 
+            const COST_PER_RAM_GB = 2.5;
+            const COST_PER_CPU_CORE = 4.0;
+            const COST_PER_STORAGE_GB = 0.08;
+
+            function updatePrice() {
+                // Lire les valeurs des curseurs
+                const ram = parseInt(ramSlider.value);
+                const cpu = parseInt(cpuSlider.value);
+                const storage = parseInt(storageSlider.value);
+
+                // Mettre à jour les étiquettes
+                ramValueSpan.textContent = ram;
+                cpuValueSpan.textContent = cpu;
+                storageValueSpan.textContent = storage;
+
+                // Calcul du prix total
+                const total = BASE_COST + 
+                              (ram * COST_PER_RAM_GB) + 
+                              (cpu * COST_PER_CPU_CORE) + 
+                              (storage * COST_PER_STORAGE_GB);
+
+                // Afficher le prix arrondi
+                totalPriceSpan.textContent = total.toFixed(2);
+            }
+
+            // Attacher l'événement 'input' pour une mise à jour en temps réel
+            ramSlider.addEventListener('input', updatePrice);
+            cpuSlider.addEventListener('input', updatePrice);
+            storageSlider.addEventListener('input', updatePrice);
+
+            // Initialiser le prix au chargement
+            updatePrice();
+        }
+
+    });
+
+    // --- Fonctions Chatbot (déjà existantes, laissées ici pour être complètes) ---
+
+    function toggleChatbot() {
+        const widget = document.getElementById('chat-widget');
+        if (widget) {
+            if (widget.style.display === 'none' || widget.style.display === '') {
+                widget.style.display = 'flex';
+            } else {
+                widget.style.display = 'none';
+            }
+        }
+    }
+
+    function addMessage(text, sender) {
+        const chatBody = document.getElementById('chat-body');
+        if (!chatBody) return;
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'chat-message ' + sender + ' shadow-sm';
+        messageDiv.textContent = text;
+        chatBody.appendChild(messageDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chat-input-text');
+        const text = input.value.trim();
+
+        if (text === "") return;
+
+        addMessage(text, 'user');
+        input.value = ''; 
+
+        setTimeout(() => {
+            let botResponse = "Je m'excuse, je ne suis qu'un prototype. Pour une assistance complète, veuillez contacter notre support direct par e-mail ou téléphone.";
+            
+            const lowerText = text.toLowerCase();
+            if (lowerText.includes('tarif') || lowerText.includes('plan')) {
+                botResponse = "Pour voir tous nos plans tarifaires détaillés, veuillez consulter notre page Tarifs. Le plan 'Business' est le plus populaire !";
+            } else if (lowerText.includes('support') || lowerText.includes('aide')) {
+                botResponse = "Notre support technique est disponible 24/7 pour les clients. Vous pouvez aussi nous contacter via notre page Contact.";
+            } else if (lowerText.includes('gratuit') || lowerText.includes('essai')) {
+                botResponse = "Oui ! Vous pouvez démarrer un essai gratuit de 7 jours sans carte de crédit. Cliquez sur 'Essayer Gratuitement' dans la barre de navigation.";
+            }
+
+            addMessage(botResponse, 'bot');
+        }, 1000); 
+    }
+</script>
+
+
+</body>
+
+</html>
